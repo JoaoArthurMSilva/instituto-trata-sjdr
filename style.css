@@ -93,7 +93,29 @@ nav a:hover, nav a.active { color: var(--color-trata-red-deep); }
 .floating-impact { bottom: 6%; left: 0; }
 .hero-note { position: absolute; right: 4%; bottom: 0; color: var(--color-trata-red); font: 600 clamp(22px,2.35vw,31px)/.92 var(--font-script); transform: rotate(-7deg); text-align: center; z-index: 3; }
 
-.treatments { padding-block: 48px 43px; background: var(--color-bg-white); }
+.treatments {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: 66px 61px;
+  background: var(--color-tint-neutral);
+}
+.treatments::before, .treatments::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.treatments::before {
+  inset: -15px;
+  background: url("./assets/clinica-interior.jpg") center 55% / cover no-repeat;
+  filter: blur(7px);
+  z-index: -2;
+}
+.treatments::after {
+  inset: 0;
+  background: linear-gradient(180deg, rgba(250,248,247,.94) 0%, rgba(250,248,247,.24) 25%, rgba(250,248,247,.2) 72%, rgba(255,255,255,.97) 100%);
+  z-index: -1;
+}
 .treatment-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; }
 .treatment-card { position: relative; min-width: 0; min-height: 244px; padding: 22px; border-radius: 18px; overflow: hidden; border: 1px solid transparent; transition: border .25s, box-shadow .25s; transform-style: preserve-3d; }
 .treatment-card:hover { border-color: #E6DADA; box-shadow: 0 14px 25px #8e040c12; }
@@ -233,7 +255,7 @@ a.kpi:hover strong { color: var(--color-trata-red-deep); }
   .floating-impact { bottom: 7%; }
   .hero-note { bottom: 1%; right: 3%; font-size: 21px; }
   .section { padding-block: 35px; }
-  .treatments { padding-top: 25px; padding-bottom: 30px; }
+  .treatments { padding-top: 40px; padding-bottom: 42px; }
   .treatment-grid { gap: 11px; }
   .treatment-card { min-height: 203px; padding: 12px; border-radius: 15px; }
   .card-media { height: 103px; margin-bottom: 11px; border-radius: 8px; }
@@ -284,4 +306,5 @@ a.kpi:hover strong { color: var(--color-trata-red-deep); }
   .hero-secondary { animation: float-card 6s .4s ease-in-out infinite; }
 }
 @keyframes float-card { 0%,100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+
 
