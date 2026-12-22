@@ -97,7 +97,7 @@ async function initialize() {
     });
   }
   function reveal(selector, keyframes, settings = {}) {
-    inView(selector, element => animate(element, keyframes, { duration: .65, ease, ...settings }), { amount: .2 });
+    inView(selector, entry => { animate(entry.target, keyframes, { duration: .65, ease, ...settings }); }, { amount: .2 });
   }
   function tilt(element, degrees, lift) {
     if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
@@ -137,18 +137,21 @@ async function initialize() {
   inView(".about-copy", () => {
     animate(".about-copy > *", { opacity: [0,1], y: [18,0] }, { duration: .6, delay: stagger(.08), ease });
   }, { amount: .2 });
-  inView(".kpi-grid", element => {
+  inView(".kpi-grid", entry => { 
+    const element = entry.target;
     animate(element, { opacity: [0,1], scaleX: [.96,1] }, { duration: .85, ease });
     animate(".kpi-icon", { scale: [.6,1], opacity: [0,1] }, { type: "spring", stiffness: 210, damping: 20, delay: stagger(.08) });
     drawIcons(element);
     countNumbers(element);
   });
-  inView(".why-grid", element => {
+  inView(".why-grid", entry => { 
+    const element = entry.target;
     animate(".why-copy > *", { opacity: [0,1], y: [18,0] }, { duration: .6, delay: stagger(.08), ease });
     animate(".feature", { opacity: [0,1], y: [22,0] }, { duration: .55, delay: stagger(.09), ease });
     drawIcons(element);
   }, { amount: .15 });
-  inView(".final-banner", element => {
+  inView(".final-banner", entry => { 
+    const element = entry.target;
     animate(element, { opacity: [0,1], y: [22,0], scale: [.98,1] }, { duration: .65, ease });
     animate(".brand-symbol", { scale: [.75,1], rotate: [-12,0] }, { type: "spring", stiffness: 200, damping: 20 });
   });
@@ -179,4 +182,5 @@ async function initialize() {
 }
 if (document.readyState === "complete") initialize();
 else addEventListener("load", initialize, { once: true });
+
 
