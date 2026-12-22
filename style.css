@@ -342,6 +342,30 @@ a.kpi:hover strong { color: var(--color-trata-red-deep); }
 .specialist-step h3 { font-size: 15px; line-height: 1.35; margin-bottom: 3px; }
 .specialist-step p { font-size: 13px; line-height: 1.55; }
 
+.team-roster { margin-top: 58px; }
+.team-roster h2 { text-align: center; margin-bottom: 26px; }
+.team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.team-card { overflow: hidden; display: flex; flex-direction: column; background: var(--color-bg-white); border: 1px solid var(--color-border-soft); border-radius: 18px; box-shadow: 0 8px 24px rgba(26, 26, 26, .055); transition: border-color .25s, box-shadow .25s; }
+.team-card:hover { border-color: var(--color-trata-red-deep); box-shadow: 0 14px 30px rgba(142, 4, 12, .1); }
+.team-portrait { aspect-ratio: 1; overflow: hidden; background: var(--color-tint-neutral); }
+.team-portrait img { width: 100%; height: 100%; object-fit: cover; }
+.portrait-juliano img { object-position: center 49%; }
+.portrait-julia img { object-position: center 24%; }
+.portrait-camilla img { object-position: center 13%; }
+.portrait-fabricio img { object-position: center top; }
+.team-info { padding: 19px 17px 23px; }
+.team-info .team-role { color: var(--color-trata-red-deep); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 5px; }
+.team-info h3 { line-height: 1.25; font-size: clamp(17px, 1.6vw, 21px); margin-bottom: 9px; }
+.team-info .team-area { color: var(--color-trata-red-deep); font-size: 13px; font-weight: 650; line-height: 1.45; margin-bottom: 9px; }
+.team-info p { font-size: 13px; line-height: 1.6; }
+@media (max-width: 900px) { .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) {
+  .team-roster { margin-top: 38px; }
+  .team-grid { grid-template-columns: 1fr; gap: 15px; }
+  .team-card { max-width: 380px; width: 100%; margin-inline: auto; }
+  .team-info { padding: 16px 18px 20px; }
+}
+
 /* Informações e mapa da unidade. */
 .contact-area {
   display: grid;

@@ -151,6 +151,8 @@ async function initialize() {
     animate(".specialist-step", { opacity: [0,1], x: [16,0] }, { duration: .6, delay: stagger(.1,{ startDelay:.2 }), ease });
     drawIcons(document.querySelector(".specialists-steps"));
   }, { amount: .15 });
+  reveal(".team-roster h2", { opacity: [0, 1], y: [15, 0] });
+  reveal(".team-card", { opacity: [0, 1], y: [20, 0], scale: [.98, 1] });
   inView(".contact-area", () => {
     animate(".contact-copy > *", { opacity: [0,1], y: [14,0] }, { duration: .6, delay: stagger(.08), ease });
     animate(".contact-item", { opacity: [0,1], x: [-14,0] }, { duration: .5, delay: stagger(.08,{startDelay:.1}), ease });
