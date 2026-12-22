@@ -1,81 +1,68 @@
-const reviews = [
-  { name: "Nivaldo P.", initials: "NP", text: "Destacou a cordialidade da recepção, a competência profissional e a sua recuperação." },
-  { name: "Jucimar R.", initials: "JR", text: "Elogiou os profissionais, o atendimento e o resultado do tratamento." },
-  { name: "Mika N.", initials: "MN", text: "Compartilhou sua experiência de recuperação após uma lesão no joelho durante o futebol." },
-  { name: "Avaliação no Google", initials: "G", text: "Relatou que a clínica possui um espaço tranquilo e uma equipe que trata todos com respeito." }
-];
-
+const header = document.querySelector(".site-header");
+const navigation = document.querySelector("#navigation");
+const menuButton = document.querySelector(".menu-toggle");
+const indicator = document.querySelector(".nav-indicator");
+const progress = document.querySelector(".scroll-progress");
+const navLinks = [...navigation.querySelectorAll("a")];
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let currentReview = 0;
+let activeLink = navLinks[0];
 let motion;
-let isCompact = matchMedia("(max-width: 600px)");
-const grid = document.querySelector("#review-grid");
-const dots = document.querySelector(".dots");
 
-function renderReviews(animate = false) {
-  const indexes = [(currentReview + reviews.length - 1) % reviews.length, currentReview, (currentReview + 1) % reviews.length];
-  grid.replaceChildren(...indexes.map((index, position) => {
-    const review = reviews[index];
-    const card = document.createElement("article");
-    card.className = "review-card" + (position === 1 ? " featured" : "");
-    card.innerHTML = '<div class="avatar" aria-hidden="true"></div><h3></h3><p></p><div class="stars" aria-label="5 estrelas">★★★★★</div>';
-    card.querySelector(".avatar").textContent = review.initials;
-    card.querySelector("h3").textContent = review.name;
-    card.querySelector("p").textContent = review.text;
-    return card;
-  }));
-  dots.querySelectorAll("button").forEach((button, index) => {
-    button.classList.toggle("active", index === currentReview);
-    button.setAttribute("aria-current", index === currentReview ? "true" : "false");
-  });
-  if (animate && motion && !reducedMotion) {
-    motion.animate(grid.querySelectorAll(".review-card"), { opacity: [0.45, 1], y: [12, 0] }, { duration: .4, delay: motion.stagger(.06) });
-    motion.animate(grid.querySelector(".featured"), { scale: [.94, isCompact.matches ? 1 : 1.06] }, { type: "spring", stiffness: 180, damping: 20 });
-    motion.animate(grid.querySelectorAll(".stars"), { opacity: [0, 1], scale: [.8, 1] }, { duration: .45, delay: motion.stagger(.07) });
+function setActive(link, animated = true) {
+  if (activeLink !== link) {
+    activeLink.classList.remove("active");
+    activeLink.removeAttribute("aria-current");
+    activeLink = link;
+    activeLink.classList.add("active");
+    activeLink.setAttribute("aria-current", "page");
+  }
+  if (getComputedStyle(indicator).display === "none") return;
+  const width = link.offsetWidth;
+  const x = link.offsetLeft;
+  if (motion && animated && !reducedMotion) {
+    motion.animate(indicator, { x, width }, { type: "spring", stiffness: 350, damping: 34 });
+  } else {
+    indicator.style.width = width + "px";
+    indicator.style.transform = "translateX(" + x + "px)";
   }
 }
-reviews.forEach((review, index) => {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.setAttribute("aria-label", "Exibir depoimento " + (index + 1));
-  button.addEventListener("click", () => {
-    currentReview = index;
-    renderReviews(true);
-  });
-  dots.append(button);
-});
-renderReviews();
-
-const menu = document.querySelector(".menu-toggle");
-const navigation = document.querySelector("#navigation");
 function closeMenu() {
   navigation.classList.remove("open");
-  menu.setAttribute("aria-expanded", "false");
-  menu.setAttribute("aria-label", "Abrir menu");
+  menuButton.setAttribute("aria-expanded", "false");
+  menuButton.setAttribute("aria-label", "Abrir menu");
 }
-menu.addEventListener("click", () => {
-  const expanded = navigation.classList.toggle("open");
-  menu.setAttribute("aria-expanded", String(expanded));
-  menu.setAttribute("aria-label", expanded ? "Fechar menu" : "Abrir menu");
+menuButton.addEventListener("click", () => {
+  const open = navigation.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
 });
-navigation.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
 document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
-document.querySelector("#booking-form").addEventListener("submit", event => {
-  event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const message = "Olá, Instituto Trata! Gostaria de solicitar um horário de avaliação.\nNome: " + data.get("name") + "\nE-mail: " + data.get("email") + (data.get("message") ? "\nMensagem: " + data.get("message") : "");
-  const status = document.querySelector(".form-status");
-  status.textContent = "Continue pelo WhatsApp para confirmar o envio.";
-  window.open("https://wa.me/5532999132037?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
-});
-function headerScroll() {
-  document.querySelector("header").classList.toggle("scrolled", scrollY > 40);
-}
-addEventListener("scroll", headerScroll, { passive: true });
-headerScroll();
+navLinks.forEach(link => link.addEventListener("click", () => {
+  closeMenu();
+  setActive(link);
+}));
 
-async function initializeAnimations() {
-  if (window.lucide) window.lucide.createIcons();
+function updateScroll() {
+  const page = document.documentElement;
+  const scroll = window.scrollY;
+  const total = page.scrollHeight - innerHeight;
+  progress.style.transform = "scaleX(" + (total > 0 ? Math.min(scroll / total, 1) : 0) + ")";
+  header.classList.toggle("scrolled", scroll > 36);
+  const sorted = navLinks.map(link => ({
+    link,
+    top: document.querySelector(link.hash)?.getBoundingClientRect().top ?? Infinity
+  })).sort((a, b) => a.top - b.top);
+  let selected = sorted.filter(item => item.top < 145).at(-1)?.link || navLinks[0];
+  if (total > 0 && scroll >= total - 4) selected = navLinks.at(-1);
+  if (selected !== activeLink) setActive(selected);
+}
+addEventListener("scroll", updateScroll, { passive: true });
+addEventListener("resize", () => { setActive(activeLink, false); updateScroll(); });
+updateScroll();
+
+async function initialize() {
+  window.lucide?.createIcons();
+  setActive(activeLink, false);
   if (reducedMotion) return;
   try {
     motion = await import("https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm");
@@ -84,51 +71,89 @@ async function initializeAnimations() {
   }
   const { animate, inView, stagger } = motion;
   const ease = [.22, 1, .36, 1];
-  const appear = (target, options = {}) => {
-    inView(target, element => {
-      animate(element, { opacity: [0, 1], y: [options.y ?? 24, 0], x: [options.x ?? 0, 0] }, { duration: options.duration ?? .55, ease });
-    }, { amount: .2 });
-  };
-  animate(".hero h1>span>span", { y: [28, 0], opacity: [0, 1] }, { duration: .65, delay: stagger(.09), ease });
-  animate([".hero-description", ".hero-actions"].join(","), { y: [16, 0], opacity: [0, 1] }, { duration: .55, delay: stagger(.08, { startDelay: .24 }), ease });
-  animate(".hero-photo-motion", { scale: [1.10, 1], opacity: [.4, 1] }, { duration: 1.1, ease });
-  animate(".hero-wave", { y: [28, 0], opacity: [.4, 1] }, { duration: .9, delay: .15, ease });
-  animate(".nav-shell", { y: [-12, 0], opacity: [.5, 1] }, { duration: .7, ease });
-  document.querySelectorAll(".section-heading, .benefits h2, .testimonials h2, .booking h2").forEach(heading => {
-    inView(heading, element => {
-      animate(element, { opacity: [0, 1], y: [22, 0], clipPath: ["inset(0 0 100% 0)", "inset(0 -3% -8% -3%)"] }, { duration: .75, ease });
-    }, { amount: .35 });
-  });
-  document.querySelectorAll(".pill").forEach(button => {
-    button.addEventListener("pointerenter", () => animate(button, { scale: 1.03 }, { type: "spring", stiffness: 350, damping: 25 }));
-    button.addEventListener("pointerleave", () => animate(button, { scale: 1 }, { type: "spring", stiffness: 350, damping: 25 }));
-    button.addEventListener("pointerdown", () => animate(button, { scale: .97 }, { duration: .12 }));
-    button.addEventListener("pointerup", () => animate(button, { scale: 1 }, { type: "spring" }));
-  });
-  inView(".service-grid", () => {
-    animate(".service-card", { opacity: [0, 1], y: [36, 0], scale: [.97, 1] }, { duration: .7, delay: stagger(.1), ease });
-    document.querySelectorAll(".service-card svg :is(path,line,rect,circle,polyline,polygon)").forEach(path => {
+
+  function drawIcons(scope, duration = .8) {
+    scope.querySelectorAll("svg :is(path,line,rect,circle,polyline,polygon)").forEach(path => {
       if (typeof path.getTotalLength !== "function") return;
       const length = path.getTotalLength();
       path.style.strokeDasharray = length;
-      animate(path, { strokeDashoffset: [length, 0] }, { duration: .8, ease });
+      animate(path, { strokeDashoffset: [length, 0] }, { duration, ease });
     });
+  }
+  function countNumbers(scope) {
+    scope.querySelectorAll("[data-count]").forEach(number => {
+      if (number.dataset.animated) return;
+      number.dataset.animated = "true";
+      const target = Number(number.dataset.count);
+      const decimals = Number(number.dataset.decimals || 0);
+      const suffix = number.dataset.suffix || "";
+      animate(0, target, {
+        duration: 1.1,
+        ease,
+        onUpdate: value => {
+          number.textContent = value.toLocaleString("pt-BR", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
+        }
+      });
+    });
+  }
+  function reveal(selector, keyframes, settings = {}) {
+    inView(selector, element => animate(element, keyframes, { duration: .65, ease, ...settings }), { amount: .2 });
+  }
+  function tilt(element, degrees, lift) {
+    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    element.addEventListener("pointermove", event => {
+      const rect = element.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      animate(element, { rotateX: -y * degrees, rotateY: x * degrees, y: lift }, { duration: .2, ease: "easeOut" });
+    });
+    element.addEventListener("pointerleave", () => animate(element, { rotateX: 0, rotateY: 0, y: 0 }, { type: "spring", stiffness: 250, damping: 27 }));
+  }
+
+  animate(".header-inner", { opacity: [.35, 1], y: [-10, 0] }, { duration: .55, ease });
+  animate(".hero-badge", { scale: [.88,1], opacity: [0,1] }, { duration: .45, ease });
+  drawIcons(document.querySelector(".hero-badge"), .65);
+  animate(".hero-badge svg", { scale: [1,1.12,1], opacity: [1,.75,1] }, { duration: .5, repeat: Infinity, repeatDelay: 3 });
+  animate(".headline-line > span", { y: [28,0], opacity: [0,1] }, { duration: .65, delay: stagger(.09), ease });
+  animate(".hero-copy p, .hero-copy .actions", { opacity: [0,1], y: [16,0] }, { duration: .6, delay: stagger(.12,{startDelay:.25}), ease });
+  animate(".hero-main", { clipPath: ["inset(100% 0 0 0)","inset(0 0 0 0)"], scale: [1.06,1], opacity: [.6,1] }, { duration: .9, ease });
+  animate(".hero-secondary", { scale: [.92,1], opacity: [0,1] }, { duration: .85, delay: .18, ease });
+  animate(".floating-team, .floating-impact", { scale: [.85,1], opacity: [0,1] }, { type: "spring", stiffness: 175, damping: 18, delay: stagger(.12,{startDelay:.35}) });
+  animate(".hero-note", { clipPath: ["inset(0 100% 0 0)","inset(0 0 0 0)"], opacity: [.5,1] }, { duration: 1.1, delay: .45, ease });
+  document.querySelectorAll(".hero-visual .floating-card").forEach(card => { drawIcons(card); tilt(card, 8, -4); });
+  countNumbers(document.querySelector(".hero-visual"));
+  document.querySelectorAll(".button, .video-link").forEach(button => {
+    button.addEventListener("pointerenter", () => animate(button, { scale: 1.03 }, { type: "spring", stiffness: 350, damping: 25 }));
+    button.addEventListener("pointerleave", () => animate(button, { scale: 1 }, { type: "spring", stiffness: 350, damping: 25 }));
+    button.addEventListener("pointerdown", () => animate(button, { scale: .96 }, { duration: .12 }));
+    button.addEventListener("pointerup", () => animate(button, { scale: 1 }, { type: "spring" }));
+  });
+  document.querySelectorAll(".treatment-card").forEach(card => tilt(card, 7, -8));
+  inView(".treatment-grid", () => {
+    animate(".treatment-card", { opacity: [0,1], y: [30,0], scale: [.96,1] }, { duration: .55, delay: stagger(.08), ease });
+  }, { amount: .15 });
+  reveal(".about-photo", { clipPath: ["inset(0 0 100% 0)","inset(0 0 0 0)"], opacity: [0,1] }, { duration: .8 });
+  reveal(".clinic-badge", { opacity: [0,1], x: [-24,0] });
+  inView(".about-copy", () => {
+    animate(".about-copy > *", { opacity: [0,1], y: [18,0] }, { duration: .6, delay: stagger(.08), ease });
   }, { amount: .2 });
-  document.querySelectorAll(".service-card").forEach(card => {
-    card.addEventListener("pointerenter", () => animate(card, { y: -6 }, { type: "spring", stiffness: 280, damping: 25 }));
-    card.addEventListener("pointerleave", () => animate(card, { y: 0 }, { type: "spring", stiffness: 280, damping: 25 }));
+  inView(".kpi-grid", element => {
+    animate(element, { opacity: [0,1], scaleX: [.96,1] }, { duration: .85, ease });
+    animate(".kpi-icon", { scale: [.6,1], opacity: [0,1] }, { type: "spring", stiffness: 210, damping: 20, delay: stagger(.08) });
+    drawIcons(element);
+    countNumbers(element);
   });
-  inView(".benefits-content", () => {
-    animate(".benefits-photo", { clipPath: ["inset(0 0 100% 0)", "inset(0 0 0% 0)"] }, { duration: .75, ease });
-    animate(".benefits-copy h3, .benefits-copy p", { opacity: [0, 1], x: [18, 0] }, { duration: .65, delay: stagger(.09), ease });
-    animate(".benefits-copy li", { opacity: [0, 1], y: [15, 0] }, { duration: .6, delay: stagger(.11, { startDelay: .12 }), ease });
-    animate(".benefits-copy li svg", { scale: [.6, 1] }, { duration: .5, delay: stagger(.08), ease });
+  inView(".why-grid", element => {
+    animate(".why-copy > *", { opacity: [0,1], y: [18,0] }, { duration: .6, delay: stagger(.08), ease });
+    animate(".feature", { opacity: [0,1], y: [22,0] }, { duration: .55, delay: stagger(.09), ease });
+    drawIcons(element);
+  }, { amount: .15 });
+  inView(".final-banner", element => {
+    animate(element, { opacity: [0,1], y: [22,0], scale: [.98,1] }, { duration: .65, ease });
+    animate(".brand-symbol", { scale: [.75,1], rotate: [-12,0] }, { type: "spring", stiffness: 200, damping: 20 });
   });
-  inView(".recovery-copy", () => { animate(".recovery-copy h2, .recovery-copy p, .recovery-copy .pill", { opacity: [0, 1], y: [26, 0] }, { duration: .7, delay: stagger(.12), ease }); }, { amount: .3 });
-  inView(".review-grid", () => renderReviews(true));
-  inView(".booking-card", () => { animate(".booking-card", { opacity: [0, 1], y: [30, 0], scale: [.98, 1] }, { duration: .65, ease }); animate(".booking-copy h3, .booking-copy p, .booking-copy .pill, #booking-form", { opacity: [0, 1], y: [16, 0] }, { duration: .55, delay: stagger(.08, { startDelay: .1 }), ease }); }, { amount: .2 });
-  appear(".footer-about", { y: 20 });
-  inView(".footer-details", () => animate(".footer-details>div", { opacity: [0, 1], y: [18, 0] }, { duration: .55, delay: stagger(.06), ease }));
+  inView(".footer-line", () => animate(".footer-line a", { opacity: [0,1], y: [10,0] }, { duration: .45, delay: stagger(.055), ease }));
+
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
   if (window.Lenis) {
@@ -136,21 +161,22 @@ async function initializeAnimations() {
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(time => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
-    document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener("click", event => {
-      const destination = document.querySelector(link.getAttribute("href"));
-      if (destination) { event.preventDefault(); lenis.scrollTo(destination, { offset: -75 }); history.replaceState(null, "", link.getAttribute("href")); }
-    }));
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener("click", event => {
+        const destination = document.querySelector(link.hash);
+        if (!destination) return;
+        event.preventDefault();
+        lenis.scrollTo(destination, { offset: -82 });
+        history.replaceState(null, "", link.hash);
+      });
+    });
   }
-  gsap.to(".hero-photo", { y: 36, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: .6 } });
-  gsap.to(".wave-back", { x: -26, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: .6 } });
-  gsap.to(".wave-front", { x: 18, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: .6 } });
-  gsap.to(".wave-base", { x: -15, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: .75 } });
-  document.querySelectorAll(".section-wave").forEach(wave => {
-    gsap.fromTo(wave, { x: -18 }, { x: 18, ease: "none", scrollTrigger: { trigger: wave.parentElement, start: "top bottom", end: "bottom top", scrub: .9 } });
-  });
-  gsap.fromTo(".blob", { y: -20 }, { y: 20, ease: "none", scrollTrigger: { trigger: ".services", scrub: 1 } });
-  gsap.fromTo(".recovery-photo", { scale: 1.08 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".recovery", start: "top bottom", end: "bottom top", scrub: .8 } });
+  gsap.to(".blob-blush", { scale: 1.04, rotation: 3, duration: 9, yoyo: true, repeat: -1, ease: "sine.inOut" });
+  gsap.to(".blob-gold", { scale: .97, rotation: -3, duration: 9.5, yoyo: true, repeat: -1, ease: "sine.inOut" });
+  gsap.to(".hero-photo", { y: 8, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: .7 } });
+  gsap.to(".hero-secondary img", { y: -14, scale: 1.08, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: .7 } });
+  gsap.fromTo(".clinic-photo", { scale: 1.08 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".about-photo", start: "top bottom", end: "bottom top", scrub: .9 } });
 }
-if (document.readyState === "complete") initializeAnimations();
-else window.addEventListener("load", initializeAnimations, { once: true });
+if (document.readyState === "complete") initialize();
+else addEventListener("load", initialize, { once: true });
 
