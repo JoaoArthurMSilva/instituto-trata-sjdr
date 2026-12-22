@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=4">
+  <link rel="stylesheet" href="./style.css?v=5">
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -105,6 +105,39 @@
         </div>
       </div>
     </section>
+    <section id="especialistas" class="specialists section" aria-labelledby="specialists-title">
+      <div class="container specialists-grid">
+        <div class="specialists-visual">
+          <div class="specialists-photo">
+            <img src="./assets/especialistas-avaliacao.avif" alt="Fisioterapeuta do Instituto Trata explica a avaliação clínica a uma paciente" loading="lazy">
+          </div>
+          <div class="floating-card specialists-badge">
+            <span class="floating-icon"><i data-lucide="user-round-check"></i></span>
+            <div><strong>Atendimento individual</strong><span>Da avaliação à evolução do tratamento</span></div>
+          </div>
+        </div>
+        <div class="specialists-copy">
+          <div class="eyebrow"><i data-lucide="users-round"></i> Nossos Especialistas</div>
+          <h2 id="specialists-title">Quem cuida de você em <span class="accent">cada etapa</span></h2>
+          <p>Os fisioterapeutas do Instituto Trata atuam na reabilitação de joelho, quadril e membros inferiores. A equipe considera seus sintomas, sua rotina e seus objetivos para definir um plano de tratamento individualizado.</p>
+          <div class="specialists-steps">
+            <article class="specialist-step">
+              <div class="feature-icon"><i data-lucide="clipboard-check"></i></div>
+              <div><h3>Avaliação clínica detalhada</h3><p>Escuta atenta, histórico de saúde e análise de mobilidade, força e limitações funcionais.</p></div>
+            </article>
+            <article class="specialist-step">
+              <div class="feature-icon"><i data-lucide="scan-line"></i></div>
+              <div><h3>Entendimento do movimento</h3><p>A avaliação biomecânica com a tecnologia TrataScan ajuda a identificar alterações e a orientar a estratégia de reabilitação.</p></div>
+            </article>
+            <article class="specialist-step">
+              <div class="feature-icon"><i data-lucide="heart-handshake"></i></div>
+              <div><h3>Acompanhamento da sua evolução</h3><p>Exercícios terapêuticos, orientações e reavaliações conforme as necessidades de cada paciente.</p></div>
+            </article>
+          </div>
+          <a class="button primary" href="https://wa.me/5532999132037?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20com%20um%20especialista." target="_blank" rel="noopener">Agendar Avaliação <i data-lucide="arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
     <section id="diferenciais" class="why section">
       <div class="container why-grid">
         <div class="why-copy">
@@ -113,7 +146,7 @@
           <p>Ciência, tecnologia e atenção individualizada para ajudar você a recuperar a confiança em seus movimentos.</p>
         </div>
         <div class="features">
-          <article class="feature" id="especialistas"><div class="feature-icon"><i data-lucide="user-round-check"></i></div><h3>Especialistas Dedicados</h3><p>Foco em joelho, quadril e membros inferiores.</p></article>
+          <article class="feature"><div class="feature-icon"><i data-lucide="user-round-check"></i></div><h3>Especialistas Dedicados</h3><p>Foco em joelho, quadril e membros inferiores.</p></article>
           <article class="feature"><div class="feature-icon"><i data-lucide="scan-line"></i></div><h3>Tecnologia TrataScan</h3><p>Análise de movimento para orientar o tratamento.</p></article>
           <article class="feature"><div class="feature-icon"><i data-lucide="clipboard-list"></i></div><h3>Protocolo Personalizado</h3><p>Plano de reabilitação feito sob medida para seu caso.</p></article>
           <article class="feature"><div class="feature-icon"><i data-lucide="heart-handshake"></i></div><h3>Tratamento Conservador</h3><p>Cuidado para aliviar a dor e prevenir recidivas.</p></article>
@@ -123,14 +156,39 @@
   </main>
   <footer id="contato" class="footer">
     <div class="container">
+      <section class="contact-area" aria-labelledby="contact-title">
+        <div class="contact-copy">
+          <div class="eyebrow"><i data-lucide="map-pin"></i> Contato e localização</div>
+          <h2 id="contact-title">Visite o <span class="accent">Instituto Trata</span></h2>
+          <p>Estamos no bairro Bonfim, em São João del-Rei.</p>
+          <div class="contact-info">
+            <div class="contact-item">
+              <span class="contact-icon"><i data-lucide="map-pin"></i></span>
+              <div><h3>Endereço</h3><p>Praça Dr. Guilherme Milward, 82 – Bonfim<br>São João del-Rei, MG</p><a class="contact-link" href="https://maps.app.goo.gl/VLtguA2HTR3vzwPa6" target="_blank" rel="noopener">Ver rotas no Google Maps <i data-lucide="arrow-up-right"></i></a></div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon"><i data-lucide="clock-3"></i></span>
+              <div><h3>Horário de funcionamento</h3><dl class="opening-hours"><div><dt>Segunda a quinta</dt><dd>7h às 20h</dd></div><div><dt>Sexta-feira</dt><dd>7h às 18h</dd></div><div><dt>Sábado e domingo</dt><dd>Fechado</dd></div></dl></div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon"><i data-lucide="phone"></i></span>
+              <div><h3>Telefone e WhatsApp</h3><a class="contact-phone" href="https://wa.me/5532999132037" target="_blank" rel="noopener">(32) 99913-2037</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-map">
+          <iframe title="Localização do Instituto Trata São João del-Rei no Google Maps" src="https://www.google.com/maps?q=Instituto%20Trata%20Del%20Rei%2C%20Pra%C3%A7a%20Dr.%20Guilherme%20Milward%2C%2082%2C%20Bonfim%2C%20S%C3%A3o%20Jo%C3%A3o%20del-Rei%20MG&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <a class="map-directions" href="https://maps.app.goo.gl/VLtguA2HTR3vzwPa6" target="_blank" rel="noopener"><i data-lucide="navigation"></i> Abrir no Google Maps <i data-lucide="arrow-up-right"></i></a>
+        </div>
+      </section>
       <div class="final-banner">
         <div class="banner-title"><span class="brand-symbol"><i data-lucide="chevrons-right"></i></span><h2>Sua Saúde,<br>Nossa Missão</h2></div>
         <p>Dê o primeiro passo para uma vida com mais movimento. Agende sua avaliação em São João del-Rei.</p>
         <a class="button white" href="https://wa.me/5532999132037" target="_blank" rel="noopener">Agendar Consulta <i data-lucide="arrow-right"></i></a>
       </div>
       <div class="footer-line">
-        <a href="https://maps.app.goo.gl/VLtguA2HTR3vzwPa6" target="_blank" rel="noopener"><i data-lucide="map-pin"></i> Praça Dr. Guilherme Milward, 82 – Bonfim, SJDR/MG</a>
-        <a href="tel:+5532999132037"><i data-lucide="phone"></i> (32) 99913-2037</a>
+
+
         <a href="https://www.instagram.com/institutotratasjdelrei/" target="_blank" rel="noopener"><i data-lucide="instagram"></i> @institutotratasjdelrei</a>
         <a href="mailto:institutotratasjdr@gmail.com" aria-label="E-mail do Instituto Trata"><i data-lucide="mail"></i></a>
         <a href="https://www.facebook.com/institutotratasjdelrei/" target="_blank" rel="noopener" aria-label="Facebook da clínica"><i data-lucide="facebook"></i></a>
@@ -141,8 +199,9 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script type="module" src="./script.js?v=3.1"></script>
+  <script type="module" src="./script.js?v=5"></script>
 </body>
 </html>
+
 
 

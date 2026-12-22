@@ -144,6 +144,18 @@ async function initialize() {
     drawIcons(element);
     countNumbers(element);
   });
+  reveal(".specialists-photo", { clipPath: ["inset(0 0 100% 0)","inset(0 0 0 0)"], opacity: [0,1] }, { duration: .8 });
+  reveal(".specialists-badge", { opacity: [0,1], x: [-18,0] });
+  inView(".specialists-copy", () => {
+    animate(".specialists-copy > *", { opacity: [0,1], y: [16,0] }, { duration: .65, delay: stagger(.07), ease });
+    animate(".specialist-step", { opacity: [0,1], x: [16,0] }, { duration: .6, delay: stagger(.1,{ startDelay:.2 }), ease });
+    drawIcons(document.querySelector(".specialists-steps"));
+  }, { amount: .15 });
+  inView(".contact-area", () => {
+    animate(".contact-copy > *", { opacity: [0,1], y: [14,0] }, { duration: .6, delay: stagger(.08), ease });
+    animate(".contact-item", { opacity: [0,1], x: [-14,0] }, { duration: .5, delay: stagger(.08,{startDelay:.1}), ease });
+    animate(".contact-map", { opacity: [0,1], y: [18,0] }, { duration: .7, ease });
+  }, { amount: .15 });
   inView(".why-grid", entry => { 
     const element = entry.target;
     animate(".why-copy > *", { opacity: [0,1], y: [18,0] }, { duration: .6, delay: stagger(.08), ease });
@@ -182,5 +194,6 @@ async function initialize() {
 }
 if (document.readyState === "complete") initialize();
 else addEventListener("load", initialize, { once: true });
+
 
 
